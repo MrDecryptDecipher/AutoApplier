@@ -1,0 +1,352 @@
+🧠 Product Requirements Document (PRD)
+🔗 AutoApplier-X: Agentic Job Application System (Level ∞)
+
+1. 🔍 
+Overview
+AutoApplier-X is an autonomous, multi-agent career orchestration system that automates, optimizes, and evolves your job applications across:
+Full-time tech roles (e.g., ML, Blockchain, Rust Infra)
+
+
+Freelance gigs (Upwork, Toptal, CryptoJobs)
+
+
+Pre-market startup outreach
+
+
+Recruiter engagement and negotiation
+
+
+It operates with full CV intelligence, goal-based multi-agent scheduling, and self-reflective, LLM-powered adaptation.
+2. 🎯 
+Objectives
+
+Objective
+Description
+1. Apply to 500+ full-time jobs daily
+With JD-matched resumes
+2. Apply to 300+ freelance jobs daily
+With adaptive proposals
+3. Tailor CVs per JD & role type
+Using LLM + dynamic parsing
+4. Self-sign up to new job platforms
+Evaluate → onboard → integrate
+5. Engage recruiters
+Message + follow-up + log memory
+6. Handle interviews + negotiation
+Book, prep, simulate, negotiate
+7. Track everything
+Dashboard, logs, performance scores
+8. Learn & improve daily
+Meta-agent, A/B tests, ablation
+9. Remain stealth, secure, and undetectable
+Anti-fingerprint, proxy routing
+10. Expand your presence autonomously
+Reverse targeting & inbound flow
+
+3. 🧩 
+Core Modules & Subsystems
+3.1 Resume Engine
+
+Feature
+Description
+CV Parser
+.docx → JSON via python-docx
+JD Analyzer
+Uses GPT-4/Claude to extract job context
+CV Tailor
+Modifies sections to match role (LLM prompt chaining)
+Role Templates
+Rust Infra, ML Ops, Web3 Dev, Research, Freelance
+A/B Testing Engine
+Rotates formats, phrasing, even styling
+ATS Optimizer
+Ensures parsing success on corporate ATS systems
+Resume Embedding API
+Exposes /resume/json, /resume/embeds for recruiters
+
+3.2 Application Engine
+
+Feature
+Description
+Platform Scraper
+LinkedIn, AngelList, Greenhouse, Lever, Wellfound
+Platform Auto-Signup
+Self-evaluates & signs up for new platforms
+Browser Automation
+Playwright with human-style interactions
+JD Parser
+NLP scoring of role fit, red flag detection
+CV Submission
+Handles forms, uploads, tracking ID
+Freelance Proposals
+Upwork, Freelancer, Contra with templated proposal rewriter
+Confirmation Capture
+Screenshots & logs of successful submission
+Auto-Withdraw
+Pulls from low-fit jobs if detected later
+Rate Limiting
+Adaptive throttling per platform to avoid ban
+
+
+3.3 Email & Messaging Agent
+
+Feature
+Description
+Gmail OAuth
+IMAP/SMTP for inbox access
+Follow-Up Sender
+Post-application polite nudges
+Thread Mapping
+JD + recruiter + message = linked
+Reapplication Tracker
+Waits 30–60 days → retries if still open
+Recruiter Personality Memory
+Learns tone/response pattern
+Spam & Scam Detection
+Filters suspicious replies (via LLM)
+
+
+3.4 GitHub & LeetCode Sync Agent
+
+Feature
+Description
+GitHub Project Indexer
+Summarizes repos → bullet points for CV
+Popularity Scorer
+Uses stars, forks, recency, niche
+Auto-Expander
+Adds JD-relevant demos (e.g., “LangChain + OpenAI” if trending)
+LeetCode Badge Sync
+Adds recent activity and badges to CVs
+Skill Radar
+Tracks which techs are missing in top 100 JDs
+
+
+3.5 Scheduler & Meta-Agent
+
+Feature
+Description
+Goal Balancer
+Freelance vs Full-time vs Research load mix
+Daily Scheduler
+Spread apply load to avoid fingerprinting
+Performance Monitor
+Callbacks, rejections, ghosting → feedback loop
+Role Drift Monitor
+Alerts if agent deviates from core brand
+Burnout Detector
+Detects overuse of platform or resume fatigue
+Self-Healing
+Catches errors and fixes integrations automatically
+
+
+3.6 Dashboard & Logs
+
+
+Feature
+Description
+Realtime Web Dashboard
+Full app history, logs, messages
+Search/Filter/Timeline
+Track by status, recruiter, platform
+CV ↔ JD ↔ Result Mapping
+For A/B test tracking
+Visual Replay
+Step-by-step “how this app happened” viewer
+Recruiter CRM View
+All messages + sentiment score
+Daily Digest
+EOD HTML + PDF report of actions, replies, performance
+
+3.7 Agent Swarm Architecture
+
+Agent
+Responsibility
+Discovery Agent
+Finds new jobs, platforms, and outreach targets
+JD Agent
+Scores relevance, classifies job
+Resume Agent
+Selects template, tailors, formats
+Browser Agent
+Automates UI submission
+Messaging Agent
+Sends/receives DMs and emails
+Meta-Agent
+Oversees strategy, scoring, improvement
+Red Team Agent
+Stress-tests behavior, response, resilience
+
+
+4. 🛡️ Security, Privacy, Ethics
+
+Category
+Detail
+Credential Vault
+OAuth2 tokens in AES-encrypted local vault
+Proxy Routing
+BrightData, fingerprinting evasion
+Identity Isolation
+Per-platform user-agent + session isolation
+DID/zk-CV Optional Layer
+DID or selective disclosure CV (for Web3)
+Transparent Logging
+Full compliance + audit trail (timestamped JSON)
+No Fabrication
+LLM prompt rules forbid making up credentials or experience
+
+
+5. 📈 Advanced Intelligence & Agent Learning
+
+Feature
+Description
+Resume Ablation Testing
+What works? What causes rejection?
+Optimal Timing Engine
+Sends at peak recruiter response times
+Market Trend Scanner
+Web-wide scraper of job frequency by keyword
+Federated Learning (Optional)
+Pulls anonymized success patterns from other agents
+Prompt Distillation
+Shrinks prompt length by caching best strategies
+Inbound Attraction Engine
+Auto-posts GitHub blogs, Reddit, HN, Twitter
+Hiring Signal Detector
+Detects companies about to hire via Crunchbase, GitHub activity
+Scam Immunity Layer
+Flags malicious JDs, deepfake recruiters, phishing offers
+
+
+6. 🧠 Post-Application Agent Features
+
+Feature
+Description
+Interview Calendar Agent
+Suggests slots, books interviews
+Interview Prep Generator
+JD-based cheat sheet, project links
+Mock Interview Roleplayer
+Voice/Chat-based simulation of recruiter Q&A
+Contract & Offer Negotiator
+Benchmarks offer, writes polite counters
+Onboarding Tracker
+Reminds you to follow up, prepare for Day 1
+Re-Apply Logic
+Agent knows when and how to reattempt previously rejected roles
+
+
+7. 📱 Optional Interfaces
+
+Interface
+Detail
+Voice Control (Whisper/VOSK)
+“Pause freelance”, “Show success rate”
+REST API
+Hook into resume/JD engine externally
+Chrome Plugin (Optional)
+See what agent is doing in browser
+Notion/Airtable Integration
+Mirrors dashboard data to personal productivity stack
+
+
+8. 🗂️ Storage Output Example
+/Applications/
+└── Turing_MLInfra_20250714/
+    ├── JD.txt
+    ├── JD.html
+    ├── CV.docx
+    ├── CoverLetter.docx
+    ├── Recruiter_Message.txt
+    ├── Sent_Email.json
+    ├── Response.json
+    ├── Submission_Screenshot.png
+    └── Audit_Log.json
+
+
+9. 🧪 Testing, Deployment, Monitoring
+
+Phase
+Tools
+Dev/Test
+Docker Compose, Pytest
+Monitoring
+Prometheus + Grafana
+Logs
+JSON, ELK stack
+Deployment
+AWS, Lightsail, or local VM
+Agent Recovery
+Stateful retry queues + watchdog timer
+
+
+10. 🧱 Codebase Layout (Monorepo)
+/apps/
+  agent_browser/
+  agent_jd_parser/
+  agent_resume/
+  agent_email_linkedin/
+  agent_dashboard/
+  agent_scheduler/
+  agent_redteam/
+/data/
+  logs/
+  memory/
+/scripts/
+  seed_resume.py
+  test_scenario_runner.py
+
+
+11. 🗓️ Milestone Roadmap (20-Day Sprint)
+
+Day
+Milestone
+1–2
+Resume Parser + JD Embedder
+3–4
+Resume Generator + Templates
+5–6
+Browser Agent MVP
+7–8
+Email + LinkedIn Agent
+9–11
+Dashboard + A/B CV Tracker
+12–13
+Meta-Agent Scheduler
+14–15
+Self-Signup Crawler
+16–17
+Reverse Job Discovery + ZK-CV Layer
+18–19
+Performance Leaderboard + Feedback
+20
+Full System Debug + Launch
+
+
+
+✅ Deliverables
+Fully autonomous agentic job system
+
+
+Live dashboard with CV/JD matching and status tracking
+
+
+Self-expanding platform crawler
+
+
+End-to-end email + recruiter flow
+
+
+Multi-agent orchestration engine
+
+
+CV optimization memory + A/B testing
+
+
+Interview handling, negotiation support
+
+
+Daily digest + visual replay + audit trail
+
+
+
